@@ -1,0 +1,28 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+    <h1>Create Account</h1>
+    <p>Join SpendSmart Today</p>
+
+    <input type="text"
+      [(ngModel)]="user.name"
+      placeholder="Full Name">
+
+    <input type="email"
+      [(ngModel)]="user.email"
+      placeholder="Email">
+
+    <input type="password"
+      [(ngModel)]="user.password"
+      placeholder="Password">
+
+    <button (click)="register()">Register</button>
+
+    <span routerLink="/login">
+      Already have account? Login
+    </span>
+
+  </div>
+
+</div>

@@ -1,0 +1,130 @@
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+
+    <h2>SpendSmart</h2>
+
+    <a routerLink="/dashboard">🏠 Dashboard</a>
+    <a routerLink="/expenses" class="active">💸 Expenses</a>
+    <a routerLink="/income">💰 Income</a>
+    <a routerLink="/budgets">🎯 Budgets</a>
+    <a routerLink="/recurring">🔁 Recurring</a>
+
+    <button (click)="logout()">Logout</button>
+
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>Expenses</h1>
+        <p>Track and manage your expenses</p>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="form-section">
+
+      <input
+        type="text"
+        placeholder="Search by title or category"
+        [(ngModel)]="searchText"
+        (input)="searchExpense()"
+      />
+
+    </div>
+
+    <!-- Add/Edit Form -->
+    <div class="form-section">
+
+      <h2>
+        {{ editMode ? 'Edit Expense' : 'Add Expense' }}
+      </h2>
+
+      <div class="form-grid">
+
+        <input
+          type="text"
+          placeholder="Title"
+          [(ngModel)]="expense.title"
+        />
+
+        <input
+          type="number"
+          placeholder="Amount"
+          [(ngModel)]="expense.amount"
+        />
+
+        <select [(ngModel)]="expense.category">
+          <option>Food</option>
+          <option>Travel</option>
+          <option>Bills</option>
+          <option>Shopping</option>
+          <option>Other</option>
+        </select>
+
+        <button (click)="addExpense()">
+          {{ editMode ? 'Update Expense' : 'Add Expense' }}
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Expense List -->
+    <div class="table-box">
+
+      <h2>Expense List</h2>
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let e of filteredExpenses">
+
+            <td>{{ e.id }}</td>
+            <td>{{ e.title }}</td>
+            <td>₹ {{ e.amount }}</td>
+            <td>{{ e.category }}</td>
+
+            <td>
+
+              <button
+                class="edit-btn"
+                (click)="editExpense(e)">
+                Edit
+              </button>
+
+              <button
+                class="delete-btn"
+                (click)="deleteExpense(e.id)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

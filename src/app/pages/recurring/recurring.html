@@ -1,0 +1,143 @@
+<!-- recurring.html -->
+
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+
+    <h2>SpendSmart</h2>
+
+    <a routerLink="/dashboard">🏠 Dashboard</a>
+    <a routerLink="/expenses">💸 Expenses</a>
+    <a routerLink="/income">💰 Income</a>
+    <a routerLink="/budgets">🎯 Budgets</a>
+    <a routerLink="/recurring" class="active">🔁 Recurring</a>
+
+    <button (click)="logout()">Logout</button>
+
+  </div>
+
+  <!-- Main -->
+  <div class="main-content">
+
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>Recurring Transactions</h1>
+        <p>Automate monthly salary, rent, EMI and subscriptions</p>
+      </div>
+    </div>
+
+    <!-- Add/Edit Form -->
+    <div class="form-section">
+
+      <h2>
+        {{ editMode ? 'Edit Recurring Entry' : 'Create Recurring Entry' }}
+      </h2>
+
+      <div class="form-grid">
+
+        <select [(ngModel)]="recurring.type">
+          <option>EXPENSE</option>
+          <option>INCOME</option>
+        </select>
+
+        <input
+          type="text"
+          placeholder="Title"
+          [(ngModel)]="recurring.title"
+        />
+
+        <input
+          type="number"
+          placeholder="Amount"
+          [(ngModel)]="recurring.amount"
+        />
+
+        <select [(ngModel)]="recurring.category">
+          <option>Bills</option>
+          <option>Food</option>
+          <option>Travel</option>
+          <option>Shopping</option>
+          <option>Salary</option>
+          <option>Other</option>
+        </select>
+
+        <button (click)="addRecurring()">
+          {{ editMode ? 'Update Entry' : 'Add Entry' }}
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Trigger -->
+    <div class="form-section">
+
+      <h2>Run Recurring Transactions</h2>
+
+      <button (click)="triggerRecurring()">
+        Trigger Now
+      </button>
+
+      <p style="margin-top:15px;color:#10b981;font-weight:bold;">
+        {{ message }}
+      </p>
+
+    </div>
+
+    <!-- Table -->
+    <div class="table-box">
+
+      <h2>Recurring Entries</h2>
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let r of recurringList">
+
+            <td>{{ r.id }}</td>
+            <td>{{ r.type }}</td>
+            <td>{{ r.title }}</td>
+            <td>₹ {{ r.amount }}</td>
+            <td>{{ r.category }}</td>
+
+            <td>
+
+              <button
+                class="edit-btn"
+                (click)="editRecurring(r)">
+                Edit
+              </button>
+
+              <button
+                class="delete-btn"
+                (click)="deleteRecurring(r.id)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

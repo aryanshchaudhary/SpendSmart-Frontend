@@ -1,0 +1,118 @@
+<!-- budgets.html -->
+
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+
+    <h2>SpendSmart</h2>
+
+    <a routerLink="/dashboard">🏠 Dashboard</a>
+    <a routerLink="/expenses">💸 Expenses</a>
+    <a routerLink="/income">💰 Income</a>
+    <a routerLink="/budgets" class="active">🎯 Budgets</a>
+    <a routerLink="/recurring">🔁 Recurring</a>
+
+    <button (click)="logout()">Logout</button>
+
+  </div>
+
+  <!-- Main -->
+  <div class="main-content">
+
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>Budgets</h1>
+        <p>Set category limits and track spending</p>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-section">
+
+      <h2>
+        {{ editMode ? 'Edit Budget' : 'Create Budget' }}
+      </h2>
+
+      <div class="form-grid">
+
+        <select [(ngModel)]="budget.category">
+          <option>Food</option>
+          <option>Travel</option>
+          <option>Bills</option>
+          <option>Shopping</option>
+          <option>Health</option>
+          <option>Other</option>
+        </select>
+
+        <input
+          type="number"
+          placeholder="Limit Amount"
+          [(ngModel)]="budget.limitAmount"
+        />
+
+        <button (click)="addBudget()">
+          {{ editMode ? 'Update Budget' : 'Add Budget' }}
+        </button>
+
+        <button
+          *ngIf="editMode"
+          class="delete-btn"
+          (click)="cancelEdit()">
+          Cancel
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Cards -->
+    <div class="budget-grid">
+
+      <div
+        class="budget-card"
+        *ngFor="let b of budgets">
+
+        <div class="budget-top">
+
+          <h3>{{ b.category }}</h3>
+
+          <div>
+
+            <button
+              class="edit-btn"
+              (click)="editBudget(b)">
+              Edit
+            </button>
+
+            <button
+              class="delete-btn"
+              (click)="deleteBudget(b.id)">
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+
+        <p><strong>Limit:</strong> ₹ {{ b.limitAmount }}</p>
+        <p><strong>Spent:</strong> ₹ {{ getSpent(b.category) }}</p>
+
+        <div class="progress-bar">
+
+          <div
+            class="progress-fill"
+            [style.width.%]="getPercent(b.limitAmount, getSpent(b.category))"
+            [class.over]="getSpent(b.category) > b.limitAmount">
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

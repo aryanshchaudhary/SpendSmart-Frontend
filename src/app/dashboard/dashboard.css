@@ -1,0 +1,386 @@
+/* ===================================================
+   COMPLETE CSS FOR ALL PAGES
+   Use SAME CSS in:
+   dashboard.css
+   expenses.css
+   income.css
+   budgets.css
+   recurring.css
+=================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f7fb;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =========================
+   FIXED SIDEBAR
+========================= */
+
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  background: linear-gradient(180deg, #4f46e5, #4338ca);
+  padding: 30px 20px;
+
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  color: white;
+  font-size: 34px;
+  margin-bottom: 35px;
+  font-weight: bold;
+}
+
+/* Menu Links */
+
+.sidebar a {
+  text-decoration: none;
+  color: white;
+  padding: 16px 18px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-size: 20px;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  background: rgba(255,255,255,0.14);
+}
+
+.sidebar a.active {
+  background: rgba(255,255,255,0.18);
+}
+
+/* Logout */
+
+.sidebar button {
+  margin-top: auto;
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.sidebar button:hover {
+  background: #dc2626;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+  padding: 35px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.header h1 {
+  font-size: 48px;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 22px;
+  color: #6b7280;
+}
+
+.pdf-btn {
+  background: #0f172a;
+  color: white;
+  border: none;
+  padding: 16px 28px;
+  border-radius: 12px;
+  font-size: 17px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.pdf-btn:hover {
+  background: #1e293b;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.card h3 {
+  color: #374151;
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+
+.card p {
+  font-size: 46px;
+  color: #4f46e5;
+  font-weight: bold;
+}
+
+/* =========================
+   COMMON BOXES
+========================= */
+
+.chart-box,
+.table-box,
+.form-section {
+  background: white;
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 30px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.chart-box h2,
+.table-box h2,
+.form-section h2 {
+  font-size: 36px;
+  color: #111827;
+  margin-bottom: 22px;
+}
+
+/* =========================
+   CHART
+========================= */
+
+.chart-container {
+  height: 420px;
+  position: relative;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #4f46e5;
+}
+
+.form-section button,
+button.delete-btn {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.form-section button:hover {
+  background: #4338ca;
+}
+
+/* Delete */
+
+.delete-btn {
+  background: #ef4444 !important;
+}
+
+.delete-btn:hover {
+  background: #dc2626 !important;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #eef2ff;
+}
+
+th {
+  text-align: left;
+  padding: 16px;
+  font-size: 16px;
+  color: #374151;
+}
+
+td {
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 15px;
+}
+
+tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* =========================
+   BUDGET PAGE
+========================= */
+
+.budget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+  gap: 20px;
+}
+
+.budget-card {
+  background: white;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.budget-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.budget-top h3 {
+  font-size: 26px;
+}
+
+.budget-card p {
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: #374151;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 14px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #4f46e5;
+}
+
+.progress-fill.over {
+  background: #ef4444;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+  .sidebar {
+    width: 220px;
+  }
+
+  .main-content {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+    padding: 20px;
+  }
+
+  .header h1 {
+    font-size: 34px;
+  }
+
+  .card p {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 700px) {
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}

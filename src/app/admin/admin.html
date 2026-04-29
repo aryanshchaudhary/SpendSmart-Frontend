@@ -1,0 +1,177 @@
+<!-- admin.html -->
+
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+
+    <h2>SpendSmart</h2>
+
+    <a class="active" (click)="scrollToTop()">
+      📊 Dashboard
+    </a>
+
+    <a (click)="scrollToUsers()">
+      👥 Users
+    </a>
+
+    <a (click)="scrollToSystem()">
+      ⚙ System
+    </a>
+
+    <button (click)="logout()">
+      Logout
+    </button>
+
+  </div>
+
+  <!-- Main -->
+  <div class="main-content">
+
+    <!-- Header -->
+    <div class="header">
+
+      <div>
+        <h1>Welcome {{ adminName }}</h1>
+        <p>
+          Manage SpendSmart platform activity
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+
+      <div class="card">
+        <h3>Total Users</h3>
+        <p>{{ stats.totalUsers }}</p>
+      </div>
+
+      <div class="card">
+        <h3>Total Expenses</h3>
+        <p>{{ stats.totalExpenses }}</p>
+      </div>
+
+      <div class="card">
+        <h3>Total Income</h3>
+        <p>{{ stats.totalIncome }}</p>
+      </div>
+
+      <div class="card">
+        <h3>Total Budgets</h3>
+        <p>{{ stats.totalBudgets }}</p>
+      </div>
+
+    </div>
+
+    <!-- Users -->
+    <div
+      class="table-box"
+      id="users-section">
+
+      <div class="table-top">
+
+        <h2>Registered Users</h2>
+
+        <input
+          type="text"
+          placeholder="Search user..."
+          (input)="searchUsers($event)"
+        />
+
+      </div>
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let u of filteredUsers">
+
+            <td>{{ u.id }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+
+            <td>
+
+              <span
+                class="badge user"
+                *ngIf="u.role === 'USER'">
+                USER
+              </span>
+
+              <span
+                class="badge admin"
+                *ngIf="u.role === 'ADMIN'">
+                ADMIN
+              </span>
+
+            </td>
+
+            <td>
+
+              <button
+                class="delete-btn"
+                *ngIf="u.role !== 'ADMIN'"
+                (click)="deleteUser(u.id)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- System -->
+    <div
+      class="table-box"
+      id="system-section">
+
+      <h2>System Information</h2>
+
+      <div class="system-grid">
+
+        <div class="system-card">
+          <h4>Platform</h4>
+          <p>SpendSmart</p>
+        </div>
+
+        <div class="system-card">
+          <h4>Status</h4>
+          <p class="online">
+            Running
+          </p>
+        </div>
+
+        <div class="system-card">
+          <h4>Role</h4>
+          <p>Administrator</p>
+        </div>
+
+        <div class="system-card">
+          <h4>Total Users</h4>
+          <p>{{ stats.totalUsers }}</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

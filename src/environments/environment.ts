@@ -2,5 +2,5 @@
 
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:8080'
+  apiUrl: 'https://spendsmart-gateway-pgt0.onrender.com'
 };
